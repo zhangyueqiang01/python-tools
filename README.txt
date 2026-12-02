@@ -178,6 +178,7 @@ gpucmd: check gpu related info
 gem: 自研HA相关的指令
 ipmitool: 服务器远程BMC工具使用方法
 nethogs: linux 查看进程带宽使用情况
+liutong: H3C 交换机做流统
 
 aa --show c --item current : 通过 current 宏查看进程属性的示例代码
 aa --show c --item cpu_consume: cpu 负载打满源代码
@@ -295,3 +296,6 @@ osp_sch:open stack vm 创建时候的调度算法
 sort
 手写docker
 制作 k8s 课件
+实现被动收入
+通过pop访问互联网,全0路由配置
+搭建红警对战平台

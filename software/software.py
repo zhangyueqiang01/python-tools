@@ -3019,3 +3019,84 @@ aa --show qemu_img
    """
     print(qcow2_cmd) 
 
+def print_liutong_cmd():
+    print("liutong usage command:")
+    liutong_cmd = """
+
+H3C交换机 接口做流统
+
+########################################### 已知信息 ############################################################# 
+
+客户源ip 172.16.16.202   云主机目的ip  10.166.152.19
+
+<TJJJJA6-601-3-17_3-18-A1P1-ASW-H6900-01U47>display current-configuration interface XGE1/0/8
+#
+interface Ten-GigabitEthernet1/0/8
+ port link-mode route
+ duplex full
+ ip binding vpn-instance RQXG414DLDPI7360MISQ
+ ip address 10.9.196.22 255.255.255.252
+ qos apply policy TenGigabitEthernet108 inbound 
+ qos apply policy TenGigabitEthernet108 outbound 
+ ipv6 address FD2A:7C9E:B341::3/127
+#
+return
+
+
+########################################### 流统 ############################################################# 
+
+ 
+1、进入系统视图：
+system-view
+
+2、创建ACL：
+创建高级ACL（范围在3000~3999）：
+acl advanced 3000（dis acl all 确保 acl 3000 未使用）
+
+3、定义规则：
+对于高级ACL，可以定义更详细的规则，例如：
+rule 1 permit ip source 172.16.16.202 0
+dis this
+
+
+4、应用规则：
+将ACL应用到接口上，例如应用到Ten-GigabitEthernet 1/0/8端口，并指定inbound或outbound：
+interface Ten-GigabitEthernet 1/0/8
+packet-filter 3000 inbound
+display this
+
+
+5、验证配置：
+quit
+display packet-filter interface Ten-GigabitEthernet 1/0/8 inbound （开始打流量并观察是否命中）
+
+
+6、清除统计（用户视图下执行，不要在 system-view 里）
+quit
+reset acl counter 3000
+
+
+########################################### 清除配置 ############################################################# 
+
+1、清除接口配置
+system-view
+interface Ten-GigabitEthernet 1/0/8
+display this
+undo packet-filter 3000 inbound
+display this
+quit
+
+2、 清除acl
+acl advanced 3000
+display this
+quit
+undo acl advanced 3000
+dis acl all
+
+3、保存配置
+save
+y
+y
+   """
+    print(liutong_cmd) 
+
